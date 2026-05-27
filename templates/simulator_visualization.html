@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <title>Simulator Injection Console</title>
+  <link rel='stylesheet' href='/static/styles.css'>
+  <script src='https://cdn.jsdelivr.net/npm/chart.js'></script>
+</head>
+<body>
+  <main class='container'>
+    <section class='hero'>
+      <div>
+        <p class='eyebrow'>Simulator Control Console</p>
+        <h1>Simulator Injection Console</h1>
+        <p class='hero-text'>Manually tune the full sensor packet, preview the result in real time, and replay predefined scenarios with a single click.</p>
+        <p class='hint-text'>
+          <a href='/' class='inline-link'>Open the dashboard</a>
+          ·
+          <a href='/companion' class='inline-link'>Open the companion page</a>
+        </p>
+      </div>
+      <div class='status-box'>
+        <div>
+          <span class='label'>Control Method</span>
+          <strong>Visual Inject</strong>
+        </div>
+        <div>
+          <span class='label'>Current Mode</span>
+          <strong id='simulator-mode-label'>resting / none</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class='grid simulator-workbench'>
+      <article class='panel simulator-controls-panel'>
+        <div class='section-header'>
+          <div>
+            <h2>Full Manual Tuning</h2>
+            <p class='hint-text'>All editable numeric fields are exposed as sliders. Text-like state fields use dropdowns so you can reconstruct a packet deterministically.</p>
+          </div>
+        </div>
+
+        <section class='sim-section'>
+          <h3>Base Scenario</h3>
+          <div class='manual-select-grid'>
+            <div class='control-group'>
+              <label class='control-label' for='profile-select'>Baseline Profile</label>
+              <select id='profile-select' class='control-select'>
+                {% for profile in profiles %}
+                <option value='{{ profile }}'>{{ profile }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class='control-group'>
+              <label class='control-label' for='anomaly-select'>Built-in Anomaly Pattern</label>
+              <select id='anomaly-select' class='control-select'>
+                {% for anomaly in anomalies %}
+                <option value='{{ anomaly }}'>{{ anomaly }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class='control-group'>
+              <label class='control-label' for='interval-input'>Auto-injection Interval (ms)</label>
+              <input id='interval-input' class='control-input' type='number' min='200' step='100' value='1000'>
+            </div>
+          </div>
+        </section>
+
+        <section class='sim-section'>
+          <h3>Vital Signs</h3>
+          <div class='slider-grid slider-grid-wide'>
+            <label class='slider-card' for='battery-slider'>
+              <span>Battery</span>
+              <strong id='battery-value'>100 %</strong>
+              <input id='battery-slider' type='range' min='0' max='100' step='1' value='100'>
+            </label>
+            <label class='slider-card' for='heart-rate-slider'>
+              <span>Heart Rate</span>
+              <strong id='heart-rate-value'>72 bpm</strong>
+              <input id='heart-rate-slider' type='range' min='20' max='220' step='1' value='72'>
+            </label>
+            <label class='slider-card' for='spo2-slider'>
+              <span>SpO2</span>
+              <strong id='spo2-value'>98 %</strong>
+              <input id='spo2-slider' type='range' min='50' max='100' step='1' value='98'>
+            </label>
+            <label class='slider-card' for='bp-systolic-slider'>
+              <span>Systolic BP</span>
+              <strong id='bp-systolic-value'>122 mmHg</strong>
+              <input id='bp-systolic-slider' type='range' min='70' max='220' step='1' value='122'>
+            </label>
+            <label class='slider-card' for='bp-diastolic-slider'>
+              <span>Diastolic BP</span>
+              <strong id='bp-diastolic-value'>78 mmHg</strong>
+              <input id='bp-diastolic-slider' type='range' min='40' max='140' step='1' value='78'>
+            </label>
+            <label class='slider-card' for='temperature-slider'>
+              <span>Wrist Temperature</span>
+              <strong id='temperature-value'>33.4 C</strong>
+              <input id='temperature-slider' type='range' min='20' max='45' step='0.1' value='33.4'>
+            </label>
+          </div>
+        </section>
+
+        <section class='sim-section'>
+          <h3>Activity and Sleep</h3>
+          <div class='slider-grid slider-grid-wide'>
+            <label class='slider-card' for='steps-slider'>
+              <span>Steps</span>
+              <strong id='steps-value'>0</strong>
+              <input id='steps-slider' type='range' min='0' max='20000' step='1' value='0'>
+            </label>
+            <label class='slider-card' for='active-minutes-slider'>
+              <span>Daily Active Minutes</span>
+              <strong id='active-minutes-value'>0 min</strong>
+              <input id='active-minutes-slider' type='range' min='0' max='1440' step='1' value='0'>
+            </label>
+            <label class='slider-card' for='activity-duration-slider'>
+              <span>Activity Duration</span>
+              <strong id='activity-duration-value'>0 s</strong>
+              <input id='activity-duration-slider' type='range' min='0' max='7200' step='1' value='0'>
+            </label>
+            <label class='slider-card' for='motion-slider'>
+              <span>Motion Intensity</span>
+              <strong id='motion-value'>0.08</strong>
+              <input id='motion-slider' type='range' min='0' max='1' step='0.01' value='0.08'>
+            </label>
+            <label class='slider-card' for='sleep-duration-slider'>
+              <span>Sleep Duration</span>
+              <strong id='sleep-duration-value'>0.00 h</strong>
+              <input id='sleep-duration-slider' type='range' min='0' max='24' step='0.01' value='0'>
+            </label>
+          </div>
+          <div class='manual-select-grid'>
+            <div class='control-group'>
+              <label class='control-label' for='manual-activity-select'>Activity Label</label>
+              <select id='manual-activity-select' class='control-select'>
+                <option value='resting'>resting</option>
+                <option value='walking'>walking</option>
+                <option value='sleeping'>sleeping</option>
+                <option value='falling'>falling</option>
+                <option value='post_fall_stillness'>post_fall_stillness</option>
+              </select>
+            </div>
+            <div class='control-group'>
+              <label class='control-label' for='manual-sleep-stage-select'>Sleep Stage</label>
+              <select id='manual-sleep-stage-select' class='control-select'>
+                <option value='awake'>awake</option>
+                <option value='light_sleep'>light_sleep</option>
+                <option value='deep_sleep'>deep_sleep</option>
+                <option value='rem'>rem</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class='sim-section'>
+          <h3>Motion Sensors</h3>
+          <div class='slider-grid slider-grid-wide'>
+            <label class='slider-card' for='acc-x-slider'>
+              <span>ACC X</span>
+              <strong id='acc-x-value'>0.00</strong>
+              <input id='acc-x-slider' type='range' min='-15' max='15' step='0.01' value='0'>
+            </label>
+            <label class='slider-card' for='acc-y-slider'>
+              <span>ACC Y</span>
+              <strong id='acc-y-value'>0.00</strong>
+              <input id='acc-y-slider' type='range' min='-15' max='15' step='0.01' value='0'>
+            </label>
+            <label class='slider-card' for='acc-z-slider'>
+              <span>ACC Z</span>
+              <strong id='acc-z-value'>9.81</strong>
+              <input id='acc-z-slider' type='range' min='0' max='25' step='0.01' value='9.81'>
+            </label>
+            <label class='slider-card' for='gyro-x-slider'>
+              <span>GYRO X</span>
+              <strong id='gyro-x-value'>0.000</strong>
+              <input id='gyro-x-slider' type='range' min='-10' max='10' step='0.001' value='0'>
+            </label>
+            <label class='slider-card' for='gyro-y-slider'>
+              <span>GYRO Y</span>
+              <strong id='gyro-y-value'>0.000</strong>
+              <input id='gyro-y-slider' type='range' min='-10' max='10' step='0.001' value='0'>
+            </label>
+            <label class='slider-card' for='gyro-z-slider'>
+              <span>GYRO Z</span>
+              <strong id='gyro-z-value'>0.000</strong>
+              <input id='gyro-z-slider' type='range' min='-10' max='10' step='0.001' value='0'>
+            </label>
+          </div>
+        </section>
+
+        <section class='sim-section'>
+          <h3>Packet State Flags</h3>
+          <div class='manual-select-grid manual-select-grid-wide'>
+            <div class='control-group'>
+              <label class='control-label' for='manual-anomaly-select'>Manual Anomaly</label>
+              <select id='manual-anomaly-select' class='control-select'>
+                <option value='none'>none</option>
+                <option value='low_spo2'>low_spo2</option>
+                <option value='bradycardia'>bradycardia</option>
+                <option value='tachycardia'>tachycardia</option>
+                <option value='fall'>fall</option>
+                <option value='fall_recovery'>fall_recovery</option>
+              </select>
+            </div>
+            <div class='control-group'>
+              <label class='control-label' for='manual-event-label-select'>Manual Event Label</label>
+              <select id='manual-event-label-select' class='control-select'>
+                <option value='none'>none</option>
+                <option value='spo2_warning'>spo2_warning</option>
+                <option value='heart_rate_warning'>heart_rate_warning</option>
+                <option value='fall_detected'>fall_detected</option>
+                <option value='post_fall_monitoring'>post_fall_monitoring</option>
+                <option value='temperature_warning'>temperature_warning</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <div class='button-row simulator-actions-row'>
+          <button id='apply-button' class='action-button'>Apply Base Scenario</button>
+          <button id='inject-once-button' class='secondary-button'>Inject 1 Packet</button>
+          <button id='inject-ten-button' class='secondary-button'>Inject 10 Packets</button>
+          <button id='start-auto-button' class='secondary-button'>Start Auto Inject</button>
+          <button id='stop-auto-button' class='secondary-button'>Stop Auto Inject</button>
+          <button id='reset-manual-button' class='secondary-button'>Reset Manual Controls</button>
+          <button id='reset-button' class='secondary-button'>Reset Simulator</button>
+          <button id='demo-reset-button' class='secondary-button'>Reset Demo Workspace</button>
+        </div>
+
+        <section class='sim-section'>
+          <h3>Custom Presets</h3>
+          <div class='custom-preset-toolbar'>
+            <input id='custom-preset-name-input' class='control-input' type='text' maxlength='80' placeholder='Enter custom preset name'>
+            <button id='save-custom-preset-button' class='secondary-button'>Save Current as Preset</button>
+          </div>
+          <div id='custom-preset-list' class='custom-preset-list'>
+            <p class='hint-text'>No custom preset saved yet.</p>
+          </div>
+        </section>
+      </article>
+
+      <article class='panel simulator-presets-panel'>
+        <div class='section-header'>
+          <div>
+            <h2>Scenario Presets</h2>
+            <p id='simulator-preset-hint' class='hint-text'>Preset buttons fill the control panel with a scenario center; while a preset stays selected, each inject adds small random variation to numeric vitals.</p>
+          </div>
+        </div>
+
+        <div class='preset-grid'>
+          <button class='preset-card' type='button' data-preset='normal_resting'>
+            <strong>Normal Resting</strong>
+            <span>Stable daytime baseline</span>
+          </button>
+          <button class='preset-card' type='button' data-preset='walking_exercise'>
+            <strong>Walking Exercise</strong>
+            <span>Higher motion and steps</span>
+          </button>
+          <button class='preset-card' type='button' data-preset='night_sleep'>
+            <strong>Night Sleep</strong>
+            <span>Low motion, sleep stage on</span>
+          </button>
+          <button class='preset-card' type='button' data-preset='fall_event'>
+            <strong>Fall Event</strong>
+            <span>Impact and high-risk state</span>
+          </button>
+          <button class='preset-card' type='button' data-preset='fever_alert'>
+            <strong>Fever</strong>
+            <span>High temperature with elevated heart rate</span>
+          </button>
+          <button class='preset-card' type='button' data-preset='anxiety_state'>
+            <strong>Anxiety</strong>
+            <span>High heart rate with low motion</span>
+          </button>
+          <button class='preset-card' type='button' data-preset='low_spo2_event'>
+            <strong>Low SpO2</strong>
+            <span>Oxygen drop scenario</span>
+          </button>
+          <button class='preset-card' type='button' data-preset='bradycardia_event'>
+            <strong>Bradycardia</strong>
+            <span>Low heart-rate warning</span>
+          </button>
+          <button class='preset-card' type='button' data-preset='post_fall_stillness'>
+            <strong>Post-fall Stillness</strong>
+            <span>Recovery monitoring state</span>
+          </button>
+        </div>
+
+        <div class='preset-action-row'>
+          <button id='preset-inject-once-button' class='secondary-button'>Inject Selected Preset Once</button>
+          <button id='preset-inject-ten-button' class='secondary-button'>Inject Selected Preset x10</button>
+          <button id='preset-auto-button' class='secondary-button'>Auto-run Selected Preset</button>
+        </div>
+
+        <article class='preset-note'>
+          <h3>How to Use</h3>
+          <div id='flow-steps' class='flow-steps'>
+            <div class='flow-step'>1. Click a preset or choose a baseline profile manually.</div>
+            <div class='flow-step'>2. Fine-tune any field with sliders or dropdowns.</div>
+            <div class='flow-step'>3. Inject one packet, inject ten, or start auto mode.</div>
+            <div class='flow-step'>4. Watch dashboard, semantic output, and companion behavior update below.</div>
+          </div>
+        </article>
+      </article>
+    </section>
+
+    <section class='grid semantic-grid'>
+      <article class='card semantic-card'>
+        <span class='label'>Baseline Profile</span>
+        <strong id='selected-profile'>resting</strong>
+        <span class='unit'>profile</span>
+      </article>
+      <article class='card semantic-card'>
+        <span class='label'>Anomaly Pattern</span>
+        <strong id='selected-anomaly'>none</strong>
+        <span class='unit'>anomaly</span>
+      </article>
+      <article class='card semantic-card'>
+        <span class='label'>Injected Total</span>
+        <strong id='generated-count'>0</strong>
+        <span class='unit'>packets</span>
+      </article>
+      <article class='card semantic-card'>
+        <span class='label'>Auto-injection Status</span>
+        <strong id='auto-status'>stopped</strong>
+        <span class='unit'>auto mode</span>
+      </article>
+    </section>
+
+    <section class='grid details'>
+      <article class='panel'>
+        <h2>Current Injection Summary</h2>
+        <div id='preview-highlights' class='highlight-grid'></div>
+      </article>
+      <article class='panel'>
+        <h2>Latest Output Packet</h2>
+        <pre id='preview-packet'>Waiting for injected data...</pre>
+      </article>
+    </section>
+
+    <section class='grid charts'>
+      <article class='panel chart-panel'>
+        <h2>Vital Sign Output Trends</h2>
+        <div class='chart-container'>
+          <canvas id='simulator-vitals-chart'></canvas>
+        </div>
+      </article>
+      <article class='panel chart-panel'>
+        <h2>Motion and Temperature Output Trends</h2>
+        <div class='chart-container'>
+          <canvas id='simulator-motion-chart'></canvas>
+        </div>
+      </article>
+    </section>
+
+    <section class='grid details'>
+      <article class='panel'>
+        <h2>Recent Injected Records</h2>
+        <div class='table-wrap'>
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Activity</th>
+                <th>Heart Rate</th>
+                <th>SpO2</th>
+                <th>Anomaly</th>
+              </tr>
+            </thead>
+            <tbody id='inject-history-body'></tbody>
+          </table>
+        </div>
+      </article>
+      <article class='panel'>
+        <h2>Latest Semantic Decision</h2>
+        <pre id='latest-semantic-state'>Waiting for semantic output...</pre>
+      </article>
+    </section>
+  </main>
+  <script src='/static/ui_language.js'></script>
+  <script src='/static/simulator_visualization.js'></script>
+</body>
+</html>

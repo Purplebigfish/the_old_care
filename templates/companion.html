@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <title>Companion Conversation</title>
+  <link rel='stylesheet' href='/static/styles.css'>
+</head>
+<body class='companion-body'>
+  <main class='companion-shell'>
+    <section class='companion-header'>
+      <div>
+        <p class='eyebrow'>Elderly Companion Chat</p>
+        <h1>Your Care Companion</h1>
+        <p class='hero-text'>A large-text, easy-to-read conversation page designed for older adults. The assistant can respond to messages and also offer proactive check-ins based on sensor-derived context.</p>
+      </div>
+      <nav class='page-links'>
+        <a href='/' class='page-link'>Dashboard</a>
+        <a href='/simulator-visualization' class='page-link'>Simulator Console</a>
+      </nav>
+    </section>
+
+    <section class='companion-layout'>
+      <aside class='companion-sidebar'>
+        <article class='panel'>
+          <h2>Current Wellbeing Summary</h2>
+          <div class='companion-summary-grid'>
+            <div class='summary-item'>
+              <span class='label'>Activity</span>
+              <strong id='companion-activity'>--</strong>
+            </div>
+            <div class='summary-item'>
+              <span class='label'>Physical State</span>
+              <strong id='companion-physical-state'>--</strong>
+            </div>
+            <div class='summary-item'>
+              <span class='label'>Risk Level</span>
+              <strong id='companion-risk-level'>--</strong>
+            </div>
+            <div class='summary-item'>
+              <span class='label'>Confidence</span>
+              <strong id='companion-confidence'>--</strong>
+            </div>
+          </div>
+          <p id='companion-state-summary' class='semantic-summary'>Waiting for the latest sensor summary...</p>
+        </article>
+
+        <article class='panel'>
+          <h2>Assistant Status</h2>
+          <div class='companion-status-stack'>
+            <div class='status-row'>
+              <span class='label'>Latest proactive check-in</span>
+              <strong id='proactive-status'>No recent proactive message</strong>
+            </div>
+            <div class='status-row'>
+              <span class='label'>Trigger state</span>
+              <strong id='trigger-status'>Idle</strong>
+            </div>
+            <div class='status-row'>
+              <span class='label'>Cooldown</span>
+              <strong id='cooldown-status'>--</strong>
+            </div>
+          </div>
+          <div class='proactive-actions'>
+            <button id='mark-read-button' class='secondary-button proactive-action-button'>Mark as Read</button>
+            <button id='remind-later-button' class='secondary-button proactive-action-button'>Remind Me Later</button>
+          </div>
+        </article>
+
+        <article class='panel'>
+          <h2>Proactive Strategy Panel</h2>
+          <div class='policy-grid'>
+            <label class='policy-field' for='policy-style-select'>
+              <span class='label'>Reminder Style</span>
+              <select id='policy-style-select' class='control-select'>
+                <option value='natural'>natural</option>
+                <option value='warm'>warm</option>
+                <option value='concise'>concise</option>
+                <option value='direct'>direct</option>
+              </select>
+            </label>
+            <label class='policy-field' for='policy-min-confidence-input'>
+              <span class='label'>Minimum Confidence</span>
+              <input id='policy-min-confidence-input' class='control-input' type='number' min='0' max='1' step='0.05' value='0.65'>
+            </label>
+            <label class='policy-field' for='policy-inactivity-threshold-input'>
+              <span class='label'>Inactivity Trigger (sec)</span>
+              <input id='policy-inactivity-threshold-input' class='control-input' type='number' min='30' step='30' value='120'>
+            </label>
+            <label class='policy-field' for='policy-inactivity-cooldown-input'>
+              <span class='label'>Inactivity Cooldown (sec)</span>
+              <input id='policy-inactivity-cooldown-input' class='control-input' type='number' min='30' step='30' value='600'>
+            </label>
+            <label class='policy-field' for='policy-warning-cooldown-input'>
+              <span class='label'>Warning Cooldown (sec)</span>
+              <input id='policy-warning-cooldown-input' class='control-input' type='number' min='30' step='30' value='300'>
+            </label>
+            <label class='policy-field' for='policy-high-risk-cooldown-input'>
+              <span class='label'>High-risk Cooldown (sec)</span>
+              <input id='policy-high-risk-cooldown-input' class='control-input' type='number' min='30' step='30' value='120'>
+            </label>
+            <label class='policy-field' for='policy-remind-later-input'>
+              <span class='label'>Remind Later (sec)</span>
+              <input id='policy-remind-later-input' class='control-input' type='number' min='30' step='30' value='900'>
+            </label>
+          </div>
+          <div class='proactive-actions'>
+            <button id='save-policy-button' class='secondary-button proactive-action-button'>Save Strategy</button>
+          </div>
+        </article>
+
+        <article class='panel'>
+          <h2>Quick Prompts</h2>
+          <div class='quick-prompts'>
+            <button class='quick-prompt-button' data-message='I feel a little tired today.'>I feel a little tired today.</button>
+            <button class='quick-prompt-button' data-message='Can you remind me to move gently?'>Can you remind me to move gently?</button>
+            <button class='quick-prompt-button' data-message='I feel worried. Please stay with me.'>I feel worried. Please stay with me.</button>
+          </div>
+        </article>
+      </aside>
+
+      <section class='companion-chat-panel panel'>
+        <header class='chat-header'>
+          <div class='chat-header-row'>
+            <div>
+              <h2>Conversation</h2>
+              <p class='hint-text'>Simple layout and calm wording are used for debugging the conversation flow.</p>
+            </div>
+            <div class='chat-header-actions'>
+              <button id='reset-data-state-button' type='button' class='secondary-button clear-history-button'>Reset Data State</button>
+              <button id='clear-history-button' type='button' class='secondary-button clear-history-button'>Clear History</button>
+            </div>
+          </div>
+        </header>
+
+        <div id='conversation-list' class='conversation-list'>
+          <div class='message-bubble assistant-message'>
+            <p>Hello. I am here with you.</p>
+          </div>
+        </div>
+
+        <div id='thinking-indicator' class='thinking-indicator hidden'>
+          <div class='thinking-dots' aria-hidden='true'>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <p id='thinking-text'>Thinking...</p>
+        </div>
+
+        <form id='companion-form' class='composer'>
+          <label class='composer-label' for='companion-input'>Type your message</label>
+          <textarea
+            id='companion-input'
+            class='composer-textarea'
+            rows='4'
+            placeholder='Type a message here. For example: I feel a little nervous today.'
+          ></textarea>
+          <div class='composer-actions'>
+            <button type='submit' class='action-button companion-send-button'>Send Message</button>
+          </div>
+        </form>
+      </section>
+    </section>
+  </main>
+  <script src='/static/ui_language.js'></script>
+  <script src='/static/companion.js'></script>
+</body>
+</html>

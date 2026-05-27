@@ -1,0 +1,21 @@
+{
+  "enabled": false,
+  "smtp_host": "smtp.example.com",
+  "smtp_port": 587,
+  "use_tls": true,
+  "use_ssl": false,
+  "smtp_username": "your_smtp_login",
+  "smtp_password": "your_smtp_password_or_app_key",
+  "from_address": "companion@example.com",
+  "to_addresses": ["caregiver@example.com"],
+  "subject_prefix": "[Elderly Companion]",
+  "cooldown_seconds": 300,
+  "alert_on_risk_levels": ["high"],
+  "alert_on_event_labels": [
+    "fall_detected",
+    "post_fall_monitoring",
+    "spo2_warning",
+    "temperature_warning"
+  ],
+  "alert_on_physical_emergency": true
+}

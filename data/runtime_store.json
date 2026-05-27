@@ -1,0 +1,40 @@
+{
+  "companion_policy": {
+    "inactivity_trigger_seconds": 120,
+    "minimum_confidence": 0.65,
+    "inactivity_cooldown_seconds": 600,
+    "warning_cooldown_seconds": 300,
+    "high_risk_cooldown_seconds": 120,
+    "remind_later_seconds": 900,
+    "proactive_style_hint": "natural"
+  },
+  "simulator_workspace": {
+    "profile": "resting",
+    "anomaly": "none",
+    "overrides": {
+      "battery": null,
+      "heart_rate": 116,
+      "spo2": null,
+      "blood_pressure_systolic": null,
+      "blood_pressure_diastolic": null,
+      "steps": 0,
+      "daily_active_minutes": null,
+      "motion_intensity": 0.03,
+      "wrist_temperature": 34.5,
+      "activity_duration_seconds": null,
+      "sleep_duration_hours": null,
+      "acc_x": null,
+      "acc_y": null,
+      "acc_z": null,
+      "gyro_x": null,
+      "gyro_y": null,
+      "gyro_z": null,
+      "activity_label": "resting",
+      "sleep_stage": "awake",
+      "anomaly": null,
+      "event_label": "heart_rate_warning"
+    },
+    "active_preset_key": null
+  },
+  "custom_presets": {}
+}
