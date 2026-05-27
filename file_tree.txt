@@ -1,0 +1,113 @@
+./
+├── app
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-38.pyc
+│   │   ├── companion_manager.cpython-38.pyc
+│   │   ├── config.cpython-38.pyc
+│   │   ├── database.cpython-38.pyc
+│   │   ├── email_notify.cpython-38.pyc
+│   │   ├── main.cpython-38.pyc
+│   │   ├── repository.cpython-38.pyc #中文
+│   │   ├── runtime_store.cpython-38.pyc
+│   │   ├── schemas.cpython-38.pyc #中文
+│   │   ├── semantic_engine.cpython-38.pyc #中文
+│   │   ├── simulator_control.cpython-38.pyc
+│   │   └── simulator_jitter.cpython-38.pyc
+│   ├── companion_manager.py
+│   ├── config.py #中文
+│   ├── database.py
+│   ├── email_notify.py
+│   ├── llm
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-38.pyc
+│   │   │   ├── adapters.cpython-38.pyc #中文
+│   │   │   ├── prompt_builder.cpython-38.pyc #中文
+│   │   │   ├── service.cpython-38.pyc
+│   │   │   └── types.cpython-38.pyc #中文
+│   │   ├── adapters.py #中文
+│   │   ├── prompt_builder.py #中文
+│   │   ├── service.py
+│   │   └── types.py
+│   ├── main.py
+│   ├── repository.py
+│   ├── runtime_store.py
+│   ├── schemas.py
+│   ├── semantic_engine.py
+│   ├── simulator_control.py
+│   └── simulator_jitter.py
+├── data
+│   ├── email_notify.example.json
+│   ├── phase1_sensor_data.db #中文
+│   └── runtime_store.json
+├── docs
+│   ├── cloud
+│   │   └── 低成本与停机策略.md #中文
+│   ├── paper_materials
+│   │   ├── 01_图表与截图清单.md #中文
+│   │   ├── 02_系统图与流程图.md #中文
+│   │   ├── 03_附录表格与字段说明.md #中文
+│   │   ├── 04_原理与理论素材.md #中文
+│   │   ├── 05_答辩展示与录屏脚本.md #中文
+│   │   └── README.md #中文
+│   ├── phase1
+│   │   └── 阶段一数据协议与开发说明.md #中文
+│   ├── phase2
+│   │   └── 阶段二语义翻译层设计与说明.md #中文
+│   ├── phase3
+│   │   └── 阶段三模型输入输出协议与适配层设计.md #中文
+│   ├── planning
+│   │   ├── 开发备忘录：老年情感陪护系统分步实施方案.md #中文
+│   │   ├── 项目规划书：基于多模态传感数据融合与大语言模型的老年情感陪护系统实现_副本.md #中文
+│   │   └── 项目规划书：基于多模态传感数据融合与大语言模型的老年情感陪护系统实现.md #中文
+│   ├── reference
+│   │   ├── RMCE TP062235.pdf #中文
+│   │   └── 项目规划书：基于多模态传感数据融合与大语言模型的老年情感陪护系统实现.pdf #中文
+│   ├── RMCE TP062235英文.docx #中文
+│   ├── 工程全链路技术说明.md #中文
+│   ├── 新环境运行指南.md #中文
+│   └── 演示录制脚本.md #中文
+├── README.md #中文
+├── requirements.txt
+├── scripts
+│   ├── __pycache__
+│   │   ├── diagnose_companion_llm.cpython-38.pyc #中文
+│   │   └── test_email_notify.cpython-38.pyc #中文
+│   ├── cloud
+│   │   ├── __pycache__
+│   │   │   ├── launch_openbayes_config.cpython-38.pyc #中文
+│   │   │   └── launch_openbayes.cpython-38.pyc
+│   │   ├── launch_openbayes_config.py #中文
+│   │   ├── launch_openbayes.bat
+│   │   ├── launch_openbayes.command
+│   │   ├── launch_openbayes.py
+│   │   ├── rebuild_openbayes.sh
+│   │   ├── remote_bootstrap_openbayes.sh
+│   │   ├── start_openbayes_services.sh
+│   │   ├── stop_openbayes_services.sh
+│   │   ├── stop_openbayes.bat
+│   │   ├── stop_openbayes.command
+│   │   ├── stop_openbayes.py
+│   │   └── sync_ssh_command_from_config.py
+│   ├── diagnose_companion_llm.py #中文
+│   └── test_email_notify.py #中文
+├── simulator
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-38.pyc
+│   │   ├── run_simulator.cpython-38.pyc #中文
+│   │   └── scenarios.cpython-38.pyc
+│   ├── run_simulator.py #中文
+│   └── scenarios.py
+├── ssh_command #中文
+├── static
+│   ├── app.js
+│   ├── companion.js
+│   ├── simulator_visualization.js
+│   ├── styles.css
+│   └── ui_language.js #中文
+└── templates
+    ├── companion.html
+    ├── index.html
+    └── simulator_visualization.html

@@ -1,0 +1,55 @@
+import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / 'data'
+DB_PATH = DATA_DIR / 'phase1_sensor_data.db'
+DEFAULT_HISTORY_LIMIT = 60
+SEMANTIC_WINDOW_SIZE = 60
+DEFAULT_HEART_RATE_BASELINE = 72.0
+SEDENTARY_DURATION_THRESHOLD_SECONDS = 120
+LLM_PROVIDER = os.getenv('LLM_PROVIDER', 'ollama')
+LLM_MODEL_NAME = os.getenv('LLM_MODEL_NAME', 'BioMistral-7B')
+OLLAMA_BASE_URL = os.getenv('OLLAMA_BASE_URL', 'http://127.0.0.1:11434')
+OLLAMA_TIMEOUT_SECONDS = int(os.getenv('OLLAMA_TIMEOUT_SECONDS', '600'))
+OPENAI_COMPATIBLE_BASE_URL = os.getenv('OPENAI_COMPATIBLE_BASE_URL', 'http://127.0.0.1:8001/v1')
+OPENAI_COMPATIBLE_API_KEY = os.getenv('OPENAI_COMPATIBLE_API_KEY', '')
+OPENAI_COMPATIBLE_TIMEOUT_SECONDS = int(os.getenv('OPENAI_COMPATIBLE_TIMEOUT_SECONDS', '180'))
+# vLLM: default is merged (see app/llm/adapters.py); official API can be set to split
+# OPENAI_COMPATIBLE_CHAT_MESSAGES_MODE = merged | split
+COMPANION_INACTIVITY_COOLDOWN_SECONDS = int(os.getenv('COMPANION_INACTIVITY_COOLDOWN_SECONDS', '600'))
+COMPANION_WARNING_COOLDOWN_SECONDS = int(os.getenv('COMPANION_WARNING_COOLDOWN_SECONDS', '300'))
+COMPANION_HIGH_RISK_COOLDOWN_SECONDS = int(os.getenv('COMPANION_HIGH_RISK_COOLDOWN_SECONDS', '120'))
+COMPANION_MESSAGE_HISTORY_LIMIT = int(os.getenv('COMPANION_MESSAGE_HISTORY_LIMIT', '30'))
+COMPANION_HISTORY_CONTEXT_LIMIT = int(os.getenv('COMPANION_HISTORY_CONTEXT_LIMIT', '8'))
+COMPANION_HISTORY_CONTEXT_MAX_CHARS = int(os.getenv('COMPANION_HISTORY_CONTEXT_MAX_CHARS', '1600'))
+# Companion LLM: conservative defaults for ~4k context; raise via env vars for larger-context models
+COMPANION_LLM_WINDOW_PACKETS_MAX = int(os.getenv('COMPANION_LLM_WINDOW_PACKETS_MAX', '6'))
+COMPANION_LLM_MAX_OUTPUT_TOKENS = int(os.getenv('COMPANION_LLM_MAX_OUTPUT_TOKENS', '128'))
+COMPANION_REMIND_LATER_SECONDS = int(os.getenv('COMPANION_REMIND_LATER_SECONDS', '900'))
+EMAIL_NOTIFY_CONFIG_PATH = os.getenv(
+    'EMAIL_NOTIFY_CONFIG_PATH',
+    str(DATA_DIR / 'email_notify.json'),
+)
+EMAIL_NOTIFY_ENABLED = os.getenv('EMAIL_NOTIFY_ENABLED', '').strip().lower() in ('1', 'true', 'yes')
+EMAIL_NOTIFY_SMTP_HOST = os.getenv('EMAIL_NOTIFY_SMTP_HOST', '').strip()
+EMAIL_NOTIFY_SMTP_PORT = int(os.getenv('EMAIL_NOTIFY_SMTP_PORT', '587'))
+EMAIL_NOTIFY_SMTP_USERNAME = os.getenv('EMAIL_NOTIFY_SMTP_USERNAME', '').strip()
+EMAIL_NOTIFY_SMTP_PASSWORD = os.getenv('EMAIL_NOTIFY_SMTP_PASSWORD', '')
+EMAIL_NOTIFY_FROM_NAME = os.getenv('EMAIL_NOTIFY_FROM_NAME', '').strip()
+EMAIL_NOTIFY_FROM_ADDRESS = os.getenv('EMAIL_NOTIFY_FROM_ADDRESS', '').strip()
+EMAIL_NOTIFY_TO_ADDRESSES = os.getenv('EMAIL_NOTIFY_TO_ADDRESSES', '').strip()
+EMAIL_NOTIFY_SUBJECT_PREFIX = os.getenv('EMAIL_NOTIFY_SUBJECT_PREFIX', '[Elderly Companion]').strip()
+EMAIL_NOTIFY_USE_TLS = os.getenv('EMAIL_NOTIFY_USE_TLS', '1').strip().lower() in ('1', 'true', 'yes')
+EMAIL_NOTIFY_USE_SSL = os.getenv('EMAIL_NOTIFY_USE_SSL', '0').strip().lower() in ('1', 'true', 'yes')
+EMAIL_NOTIFY_SSL_INSECURE = os.getenv('EMAIL_NOTIFY_SSL_INSECURE', '0').strip().lower() in ('1', 'true', 'yes')
+EMAIL_NOTIFY_COOLDOWN_SECONDS = int(os.getenv('EMAIL_NOTIFY_COOLDOWN_SECONDS', '300'))
+EMAIL_NOTIFY_ALERT_RISK_LEVELS = os.getenv('EMAIL_NOTIFY_ALERT_RISK_LEVELS', 'high').strip()
+EMAIL_NOTIFY_ALERT_EVENT_LABELS = os.getenv(
+    'EMAIL_NOTIFY_ALERT_EVENT_LABELS',
+    'fall_detected,post_fall_monitoring,spo2_warning,temperature_warning',
+).strip()
+EMAIL_NOTIFY_ALERT_PHYSICAL_EMERGENCY = os.getenv(
+    'EMAIL_NOTIFY_ALERT_PHYSICAL_EMERGENCY',
+    '1',
+).strip().lower() in ('1', 'true', 'yes')

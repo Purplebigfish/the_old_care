@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <title>Monitoring Dashboard</title>
+  <link rel='stylesheet' href='/static/styles.css'>
+  <script src='https://cdn.jsdelivr.net/npm/chart.js'></script>
+</head>
+<body>
+  <main class='container'>
+    <section class='hero'>
+      <div>
+        <p class='eyebrow'>Phase 2 Dashboard</p>
+        <h1>Elderly Emotional Companion Monitoring Dashboard</h1>
+        <p class='hero-text'>This dashboard shows simulator data, semantic translation results, and health-related state interpretation in a structured English interface.</p>
+        <p class='hint-text'>
+          <a href='/companion' class='inline-link'>Open the companion page</a>
+          ·
+          <a href='/simulator-visualization' class='inline-link'>Open the simulator console</a>
+        </p>
+      </div>
+      <div class='status-box'>
+        <div>
+          <span class='label'>Total Records</span>
+          <strong id='record-count'>0</strong>
+        </div>
+        <div>
+          <span class='label'>Current Data Source</span>
+          <strong id='source'>simulator</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class='grid semantic-grid'>
+      <article class='card semantic-card'>
+        <span class='label'>Semantic Activity</span>
+        <strong id='semantic-activity'>--</strong>
+        <span class='unit'>semantic activity</span>
+      </article>
+      <article class='card semantic-card'>
+        <span class='label'>Physical State</span>
+        <strong id='physical-state'>--</strong>
+        <span class='unit'>physical state</span>
+      </article>
+      <article class='card semantic-card'>
+        <span class='label'>Risk Level</span>
+        <strong id='risk-level'>--</strong>
+        <span class='unit'>risk level</span>
+      </article>
+      <article class='card semantic-card'>
+        <span class='label'>Confidence</span>
+        <strong id='semantic-confidence'>--</strong>
+        <span class='unit'>confidence</span>
+      </article>
+    </section>
+
+    <section class='grid semantic-detail-grid'>
+      <article class='panel'>
+        <h2>Semantic Translation Summary</h2>
+        <p id='semantic-summary' class='semantic-summary'>Waiting for semantic status...</p>
+        <div class='chips' id='reason-codes'></div>
+      </article>
+      <article class='panel'>
+        <h2>Semantic Feature Snapshot</h2>
+        <pre id='semantic-features'>Waiting for semantic features...</pre>
+      </article>
+    </section>
+
+    <section class='grid metrics'>
+      <article class='card'><span class='label'>Heart Rate</span><strong id='heart-rate'>--</strong><span class='unit'>bpm</span></article>
+      <article class='card'><span class='label'>SpO2</span><strong id='spo2'>--</strong><span class='unit'>%</span></article>
+      <article class='card'><span class='label'>Blood Pressure</span><strong id='blood-pressure'>--</strong><span class='unit'>mmHg</span></article>
+      <article class='card'><span class='label'>Steps</span><strong id='steps'>--</strong><span class='unit'>steps</span></article>
+      <article class='card'><span class='label'>Wrist Temperature</span><strong id='wrist-temperature'>--</strong><span class='unit'>°C</span></article>
+      <article class='card'><span class='label'>Current Activity</span><strong id='activity-label'>--</strong><span class='unit'>activity</span></article>
+      <article class='card'><span class='label'>Sleep Stage</span><strong id='sleep-stage'>--</strong><span class='unit'>sleep</span></article>
+      <article class='card'><span class='label'>Anomaly</span><strong id='anomaly'>none</strong><span class='unit'>event</span></article>
+    </section>
+
+    <section class='grid charts'>
+      <article class='panel chart-panel'>
+        <h2>Vital Sign Trends</h2>
+        <div class='chart-container'>
+          <canvas id='vitals-chart'></canvas>
+        </div>
+      </article>
+      <article class='panel chart-panel'>
+        <h2>Motion and Temperature Trends</h2>
+        <div class='chart-container'>
+          <canvas id='motion-chart'></canvas>
+        </div>
+      </article>
+    </section>
+
+    <section class='grid details'>
+      <article class='panel'>
+        <h2>Latest Raw Packet</h2>
+        <pre id='latest-packet'>Waiting for data...</pre>
+      </article>
+      <article class='panel'>
+        <h2>Recent Sensor Records</h2>
+        <div class='table-wrap'>
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Heart Rate</th>
+                <th>SpO2</th>
+                <th>Activity</th>
+                <th>Anomaly</th>
+              </tr>
+            </thead>
+            <tbody id='history-body'></tbody>
+          </table>
+        </div>
+      </article>
+      <article class='panel'>
+        <h2>Semantic State History</h2>
+        <div class='table-wrap'>
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Activity</th>
+                <th>State</th>
+                <th>Risk</th>
+                <th>Event</th>
+              </tr>
+            </thead>
+            <tbody id='semantic-history-body'></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script src='/static/ui_language.js'></script>
+  <script src='/static/app.js'></script>
+</body>
+</html>

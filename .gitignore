@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+data/*.db
+data/email_notify.json
+ssh_command
+.env
+logs/
+models/
+cache/
+.deploy-cache/
